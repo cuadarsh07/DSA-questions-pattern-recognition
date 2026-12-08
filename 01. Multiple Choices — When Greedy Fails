@@ -1,0 +1,89 @@
+# 01. Multiple Choices — When Greedy Fails
+
+## Problem Reference
+LeetCode 1143 — Longest Common Subsequence (LCS)
+
+## 1. Understanding the Problem
+
+Find the maximum number of common characters between two strings while maintaining their relative order.
+
+The characters need not be consecutive.
+
+## 2. My Initial Approach
+
+- If both characters match, increase the count and move both pointers.
+- If they do not match, search for the current character in the remaining part of the other string.
+- If found, consider it a common character and continue.
+
+
+
+
+## 3. Why My Approach Failed
+
+Example:
+
+- text1 = "abc"
+- text2 = "bca"
+
+According to my initial approach, I would find 'a' at the end of text2 and select it.
+
+- My answer: "a" → Length 1
+- Optimal answer: "bc" → Length 2
+
+Just because a character can be matched doesn't mean selecting it will give the optimal answer.
+
+
+My current decision can affect future possibilities.
+
+
+IMMMMMMMMMMMMMMM
+
+
+so this above brute force wa susing greedy bro: Greedy means choosing the locally best option at every step,
+without exploring other possibilities, hoping that these choices will lead to the globally optimal answer.
+
+so when grredy does not work..we try all ther psoibslity to find the reuqored answer. using recusion. 
+
+
+## 4. How I Arrived at the Correct Intuition
+
+**Step 1:** If both characters match, count the character and move both pointers.
+
+**Step 2:** If both characters do not match, I need to skip a character.
+
+**Step 3:** But I don't know which string's character I should skip to get the maximum length.
+
+**Step 4:** Since I cannot confidently select one choice, explore both possibilities using recursion.
+
+- Skip the character from the first string.
+- Skip the character from the second string.
+
+**Step 5:** Return the maximum answer obtained from both possibilities.
+
+## 5. How to Recognize This Pattern in Other Problems
+
+Whenever I encounter a new problem, ask myself:
+
+- Am I being asked to find a maximum, minimum or optimal answer?
+- Do I have multiple possible choices at the current step?
+- Can my current decision affect future decisions?
+- Can I confidently determine which choice is optimal?
+- Can I break the problem into smaller problems by making each choice?
+
+If I cannot confidently determine the optimal choice, try exploring all valid possibilities using recursion.
+
+If the same subproblems are calculated repeatedly, think about memoization and Dynamic Programming.
+
+## 6. General Thinking Flow
+
+Understand the problem → Identify choices → Check whether greedy works → Explore possibilities using recursion → Identify overlapping subproblems → Apply DP.
+
+## 7. Key Takeaways to Remember
+
+- A locally beneficial decision may not give the globally optimal answer.
+- Do not blindly pick an element just because it satisfies the current condition.
+- When unsure which choice is optimal, explore all valid possibilities using recursion.
+- Use maximum or minimum to combine the results depending on the problem requirement.
+- Multiple choices suggest recursion; overlapping subproblems suggest DP.
+
+**Don't memorize the solution. Remember the situation that made recursion necessary.**
