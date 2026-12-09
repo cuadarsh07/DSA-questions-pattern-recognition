@@ -1,0 +1,36 @@
+583. Delete Operation for Two Strings — DP Notes
+Intuition
+We need to make both strings equal using the minimum number of deletions.
+
+Use two indices i and j to compare the characters of both strings.
+Approach
+Case 1: Characters match
+
+No deletion is required. Keep both characters and move both indices forward.
+f(i + 1, j + 1)
+
+
+Case 2: Characters don't match
+
+We have two possibilities:
+- Delete the current character from string 1 only. Keep string 2 unchanged.
+- Delete the current character from string 2 only. Keep string 1 unchanged.
+int t1 = 1 + f(i + 1, j);
+int t2 = 1 + f(i, j + 1);
+
+return Math.min(t1, t2);
+
+
+Why not delete both characters together?
+
+Deleting both is already covered by successive recursive calls. No separate possibility is required.
+Base cases
+If one string is exhausted, delete all remaining characters from the other string.
+if (i == n) return m - j;
+if (j == m) return n - i;
+
+
+DP State
+dp[i][j] = Minimum deletions required to make both remaining strings equal.
+
+Two changing indices → 2D DP.
