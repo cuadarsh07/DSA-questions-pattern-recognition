@@ -1,0 +1,105 @@
+# 516. Longest Palindromic Subsequence — DP on Strings
+
+**Pattern:** Two Pointers + Recursion + Memoization
+
+### 1. Problem Intuition
+
+We need to find the longest subsequence that reads the same forward and backward.
+
+- **Subsequence:** We can skip characters, but cannot change their order.
+- **Palindrome:** Characters at opposite ends must match.
+- Every character does not need a pair. One middle character can exist alone.
+
+**Main observation:** Instead of moving only from left to right, use two pointers from opposite ends.
+
+### 2. How to Think From the Question
+
+Whenever a problem asks for a palindromic subsequence:
+
+1. Think about the **first and last characters**.
+2. If they match, include both characters.
+3. If they don't match, try skipping either end.
+4. Find the maximum possible length.
+
+**State definition:**
+
+`f(i, j)` = Length of the longest palindromic subsequence between indices `i` and `j` (inclusive).
+
+- `i` starts at `0`.
+- `j` starts at `n - 1`.
+- Both pointers move inward.
+
+### 3. Base Cases
+
+**Case 1: `i > j`**
+
+No characters remain, so return `0`.
+
+**Case 2: `i == j`**
+
+Only one character remains. A single character is itself a palindrome, so return `1`.
+
+### 4. Recursion Logic
+
+**Case A: Characters match**
+
+`s.charAt(i) == s.charAt(j)`
+
+Both characters can form a matching pair.
+
+`2 + f(i + 1, j - 1)`
+
+Why `+2`? We include both characters.
+
+**Case B: Characters do not match**
+
+`s.charAt(i) != s.charAt(j)`
+
+We cannot include both as the outermost matching pair. Try:
+
+- Skip the left character → `f(i + 1, j)`
+- Skip the right character → `f(i, j - 1)`
+
+Return `max(skipLeft, skipRight)`.
+
+**Important:** We skip only one side at a time to explore both possibilities.
+
+### 5. Dry Run — "bbbab"
+
+Initial call: `f(0, 4)`
+
+- `b == b` → Take both → `2 + f(1, 3)`
+- Remaining substring `"bba"` → `b != a`
+- Try skipping left → `"ba"` → length `1`
+- Try skipping right → `"bb"` → length `2`
+- Choose maximum `2`.
+- Final answer = `2 + 2 = 4`.
+
+Longest palindromic subsequence = `"bbbb"`.
+
+### 6. Why Memoization?
+
+The same `(i, j)` substring range can be evaluated multiple times.
+
+Use `dp[i][j]` to store its longest palindromic subsequence length.
+
+- Initialize DP with `-1`.
+- If the answer exists, return it.
+- Otherwise calculate and store the result.
+
+**Time:** O(n²)  
+**Space:** O(n²) + O(n) recursion stack.
+
+### 7. Tricks to Remember
+
+- **Palindrome + subsequence → Think two pointers from both ends.**
+- Match → `2 + f(i+1, j-1)`.
+- No match → `max(f(i+1,j), f(i,j-1))`.
+- Single character → `1`.
+- Empty range → `0`.
+- Start recursion → `f(0, n-1)`.
+- DP state → `dp[i][j]`.
+- We use `max` because the problem asks for the longest subsequence.
+- Alternative approach: `LCS(s, reverse(s))`.
+
+**One-line revision:** Match both ends and move inward; otherwise skip one end and take the maximum answer.
